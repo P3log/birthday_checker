@@ -28,15 +28,21 @@ class GUI:
 
 
     def init_colors(self):
-        curses.use_default_colors()
-        curses.init_pair(0, -1, -1)
-        curses.init_pair(2, curses.COLOR_CYAN, -1)
+        try:
+            curses.use_default_colors()
+            default_bg = -1
+            curses.init_pair(2, curses.COLOR_CYAN, default_bg)
+        except Exception:
+            default_bg = curses.COLOR_BLACK
+            curses.init_pair(2, curses.COLOR_CYAN, default_bg)
+
         curses.init_pair(3, curses.COLOR_YELLOW, curses.COLOR_BLACK)
         curses.init_pair(4, curses.COLOR_WHITE, curses.COLOR_RED)
         curses.init_pair(5, curses.COLOR_WHITE, curses.COLOR_GREEN)
-        curses.init_pair(6, curses.COLOR_RED, -1)
-        curses.init_pair(7, curses.COLOR_GREEN, -1)
-        curses.init_pair(8, curses.COLOR_MAGENTA, -1)
+        curses.init_pair(6, curses.COLOR_RED, default_bg)
+        curses.init_pair(7, curses.COLOR_GREEN, default_bg)
+        curses.init_pair(8, curses.COLOR_MAGENTA, default_bg)
+
         self.COLOR_DEFAULT = curses.color_pair(0)
         self.COLOR_CYAN = curses.color_pair(2)
         self.COLOR_YELLOW = curses.color_pair(3)
