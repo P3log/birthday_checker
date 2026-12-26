@@ -9,7 +9,7 @@ by P3log
 
 ## 1.Description
 **Birthday checker** is a Python3 application develped to provide a reminder on birthdays. It was designed for Linux systems.
-Uses one external library: Curses (not included in the Windows version of Python)
+Compatible with both Linux and Windows systems :-)
 
 ## 2. Installation
 ### 2.1 Extract the project
