@@ -94,10 +94,10 @@ def is_csv_file(argument: str) -> bool:
     return str.lower(sys.argv[1]).split('.')[-1].strip() == 'csv'
 
 def usage(arg0):
-    print(f"Usage :     python3 ./{arg0} <DATABASE>\n\t<DATABASE>\tcsv file format. e.g.: ./main.py calendar.csv")
+    print(f"Usage :     ./{arg0} <DATABASE>\n\t<DATABASE>\tcsv file format. e.g.: ./main.py calendar.csv")
 
 if __name__ == "__main__":
-    if len(sys.argv) != 3:
+    if len(sys.argv) != 2:
         usage(sys.argv[0])
         exit(0)
     if not is_csv_file(sys.argv[1]):
